@@ -40,7 +40,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu fonts-noto-core
-          pip install -q requests faster-whisper librosa soundfile
+          pip install -q requests pillow faster-whisper librosa soundfile
       - name: Cache Whisper model
         uses: actions/cache@v4
         with:
@@ -54,4 +54,4 @@ jobs:
             work/stats.json
           key: clips60-${{ hashFiles('clips/*', '*.mp4', '*.mov') }}
       - name: Edit and send the reel
-        run: python studio_job.py --job
+        run: python run.py --job
